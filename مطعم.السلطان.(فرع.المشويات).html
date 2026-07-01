@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منيو مطاعم السلطان فرع المشويات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --gold: #D4AF37;
+  --gold-dark: #B8860B;
+  --black: #0a0a0a;
+  --dark-2: #1a1a1a;
+  --card: #222;
+  --white: #f5f5f5;
+  --gray: #b0b0b0;
+  --green: #25D366;
+}
+
+*{margin:0; padding:0; box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  background-image: linear-gradient(rgba(10,10,10,0.92), rgba(10,10,10,0.95)), url('menu-bg.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+}
+
+/* الهيدر */
+header{
+  text-align:center;
+  padding: 50px 20px 30px;
+  border-bottom: 2px solid rgba(212,175,55,0.3);
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top:0;
+  z-index: 999;
+}
+.header-wrap {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+}
+header h1{
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5vw, 42px);
+  color: var(--gold);
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 0;
+  text-shadow: 0 0 20px rgba(212,175,55,0.3);
+}
+.header-right {
+  display: flex; align-items: center; gap: 15px;
+}
+.phone{
+  font-size: 16px;
+  color: var(--gray);
+}
+.phone i{color: var(--gold); margin-left: 8px;}
+
+/* زرار السلة */
+.cart-btn {
+  background: var(--gold);
+  color: var(--black);
+  padding: 10px 18px;
+  border-radius: 50px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  border: none;
+  font-family: 'Cairo';
+}
+.cart-count {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  background: #ff4444;
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+/* الكونتينر */
+.container{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* اقسام المنيو */
+.category{
+  margin-bottom: 60px;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 0.8s forwards;
+}
+.category:nth-child(1){animation-delay: 0.1s}
+.category:nth-child(2){animation-delay: 0.2s}
+.category:nth-child(3){animation-delay: 0.3s}
+.category:nth-child(4){animation-delay: 0.4s}
+
+@keyframes fadeUp{to{opacity:1; transform:translateY(0)}}
+
+.cat-title{
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 38px);
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(212,175,55,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+.cat-title .icon{font-size: 32px;}
+
+.grid-items{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.item-card{
+  background: var(--card);
+  border: 1px solid rgba(212,175,55,0.2);
+  border-radius: 15px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.item-card::before{
+  content: '';
+  position: absolute;
+  top:0; left:0;
+  width: 4px; height: 100%;
+  background: var(--gold);
+  transform: scaleY(0);
+  transition: 0.3s;
+}
+.item-card:hover{
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 10px 25px rgba(212,175,55,0.15);
+}
+.item-card:hover::before{transform: scaleY(1);}
+
+.item-name{
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.6;
+}
+.item-desc{
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.7;
+}
+.item-footer{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+.price{
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--gold);
+}
+.price span{font-size: 14px; font-weight: 600;}
+
+.add-cart-btn{
+  background: var(--green);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 50px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+  cursor: pointer;
+  font-family: 'Cairo';
+  box-shadow: 0 4px 15px rgba(37,211,102,0.3);
+}
+.add-cart-btn:hover{
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(37,211,102,0.5);
+}
+
+/* مودال السلة */
+.cart-modal {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.85); z-index: 2000;
+  display: none; align-items: center; justify-content: center;
+  backdrop-filter: blur(5px);
+}
+.cart-modal.active { display: flex; }
+.cart-box {
+  background: var(--dark-2); border: 2px solid var(--gold);
+  border-radius: 20px; width: 95%; max-width: 500px;
+  max-height: 85vh; display: flex; flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.cart-header {
+  padding: 20px; border-bottom: 1px solid rgba(212,175,55,0.3);
+  font-weight: 900; font-size: 20px; display: flex; justify-content: space-between;
+  color: var(--gold);
+}
+.cart-close { background: none; border: none; color: var(--white); font-size: 28px; cursor: pointer; }
+.cart-items { flex: 1; overflow-y: auto; padding: 20px; }
+.cart-item {
+  background: var(--card); padding: 12px; border-radius: 10px;
+  margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+  border-right: 3px solid var(--gold);
+}
+.cart-item-name { font-weight: 700; font-size: 15px; }
+.cart-item-desc { font-size: 13px; color: var(--gray); }
+.remove-item { color: #ff4444; cursor: pointer; font-size: 20px; }
+.cart-footer { padding: 20px; border-top: 1px solid rgba(212,175,55,0.3); }
+.cart-total {
+  font-size: 22px; font-weight: 900; margin-bottom: 15px;
+  display: flex; justify-content: space-between; color: var(--gold);
+}
+.send-order-btn {
+  width: 100%; padding: 15px; background: var(--green);
+  color: #fff; border: none; border-radius: 12px;
+  font-weight: 900; font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: 'Cairo';
+}
+
+/* الشات بوت */
+.chat-toggle{
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+  z-index: 1000;
+  width: 60px;
+  height: 60px;
+  background: var(--gold);
+  color: var(--black);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(212,175,55,0.4);
+  transition: 0.3s;
+}
+.chat-toggle:hover{transform: scale(1.1);}
+
+.chat-box{
+  position: fixed;
+  bottom: 100px;
+  left: 25px;
+  width: 350px;
+  max-width: 90vw;
+  height: 500px;
+  background: var(--dark-2);
+  border: 2px solid var(--gold);
+  border-radius: 20px;
+  z-index: 1000;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+.chat-box.active{display: flex;}
+
+.chat-header{
+  background: var(--gold);
+  color: var(--black);
+  padding: 15px;
+  font-weight: 900;
+  font-size: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.chat-header button{
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--black);
+}
+.chat-body{
+  flex:1;
+  padding: 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.chat-msg{
+  background: var(--card);
+  padding: 12px 15px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 85%;
+}
+.chat-msg.bot{align-self: flex-start; border-right: 3px solid var(--gold);}
+.chat-msg.user{align-self: flex-end; background: var(--gold); color: var(--black);}
+
+.chat-questions{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.chat-q{
+  background: rgba(212,175,55,0.1);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.3s;
+  text-align: right;
+}
+.chat-q:hover{background: var(--gold); color: var(--black);}
+
+/* فوتر */
+footer{
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid rgba(212,175,55,0.2);
+  color: var(--gray);
+  font-size: 14px;
+}
+
+/* ريسبونسيف */
+@media(max-width: 768px){
+  .grid-items{grid-template-columns: 1fr;}
+  .item-name{font-size: 16px;}
+  .price{font-size: 18px;}
+  .chat-box{height: 450px;}
+  .header-wrap {flex-direction: column; gap: 15px;}
+  .phone {display: none;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-wrap">
+    <h1>مطاعم السلطان فرع المشويات</h1>
+    <div class="header-right">
+      <div class="phone"><i class="fas fa-phone"></i> 011 47040428</div>
+      <button class="cart-btn" onclick="openCart()">
+        <i class="fas fa-shopping-cart"></i> السلة
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- وجبات السلطان -->
+  <section class="category">
+    <h2 class="cat-title"><span class="icon">🍱</span> وجبات السلطان</h2>
+    <div class="grid-items">
+      <div class="item-card">
+        <div class="item-name">شاورما دجاج عربي</div>
+        <div class="item-desc">سندوتش قطع + بطاطس + تومية + مخلل + كاتشب</div>
+        <div class="item-footer">
+          <div class="price">110 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('شاورما دجاج عربي', 'سندوتش قطع + بطاطس + تومية + مخلل + كاتشب', 110)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">وجبه موكا السلطان</div>
+        <div class="item-desc">2 سيخ كفته + 1/4 فرخه + ارز + توميه + مخلل</div>
+        <div class="item-footer">
+          <div class="price">190 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('وجبه موكا السلطان', '2 سيخ كفته + 1/4 فرخه + ارز + توميه + مخلل', 190)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">وجبه كرسبي</div>
+        <div class="item-desc">قطع كرسبي + عيش محمص + ارز + مخلل + توميه</div>
+        <div class="item-footer">
+          <div class="price">130 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('وجبه كرسبي', 'قطع كرسبي + عيش محمص + ارز + مخلل + توميه', 130)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">شاورما دجاج عربي السلطان</div>
+        <div class="item-desc">سندوتش قطع + بطاطس + ثومية + مخلل + كاتشب</div>
+        <div class="item-footer">
+          <div class="price">120 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('شاورما دجاج عربي السلطان', 'سندوتش قطع + بطاطس + ثومية + مخلل + كاتشب', 120)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">وجبه فته</div>
+        <div class="item-desc">2 سيخ كفته + عيش محمص + ارز + مخلل + توميه</div>
+        <div class="item-footer">
+          <div class="price">140 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('وجبه فته', '2 سيخ كفته + عيش محمص + ارز + مخلل + توميه', 140)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">وجبه طرب ضانى</div>
+        <div class="item-desc">1/4 طرب + عيش محمص + ارز + مخلل + تومية</div>
+        <div class="item-footer">
+          <div class="price">160 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('وجبه طرب ضانى', '1/4 طرب + عيش محمص + ارز + مخلل + تومية', 160)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">وجبه شيش</div>
+        <div class="item-desc">2 سيخ شيش + عيش محمص + ارز + مخلل + تومية</div>
+        <div class="item-footer">
+          <div class="price">130 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('وجبه شيش', '2 سيخ شيش + عيش محمص + ارز + مخلل + تومية', 130)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">فته شاورما فراخ</div>
+        <div class="item-desc">شاورما فراخ + عيش محمص + ثومية + ارز + مخلل</div>
+        <div class="item-footer">
+          <div class="price">125 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('فته شاورما فراخ', 'شاورما فراخ + عيش محمص + ثومية + ارز + مخلل', 125)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">طبق شاورما فراخ</div>
+        <div class="item-desc">شاورما فراخ + عيش صاج + ثومية + بطاطس + مخلل</div>
+        <div class="item-footer">
+          <div class="price">150 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('طبق شاورما فراخ', 'شاورما فراخ + عيش صاج + ثومية + بطاطس + مخلل', 150)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">وجبه السلطان</div>
+        <div class="item-desc">كفته + شيش + كرسبي + عيش محمص + ارز + مخلل</div>
+        <div class="item-footer">
+          <div class="price">170 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('وجبه السلطان', 'كفته + شيش + كرسبي + عيش محمص + ارز + مخلل', 170)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">كيلو شاورما</div>
+        <div class="item-desc">بطاطس + عيش + توميه + مخلل</div>
+        <div class="item-footer">
+          <div class="price">600 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('كيلو شاورما', 'بطاطس + عيش + توميه + مخلل', 600)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">1/2 كيلو شاورما</div>
+        <div class="item-desc">بطاطس + عيش + توميه + مخلل</div>
+        <div class="item-footer">
+          <div class="price">300 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('1/2 كيلو شاورما', 'بطاطس + عيش + توميه + مخلل', 300)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- فراخ مشوية على الفحم -->
+  <section class="category">
+    <h2 class="cat-title"><span class="icon">🍗</span> فراخ مشوية على الفحم</h2>
+    <div class="grid-items">
+      <div class="item-card">
+        <div class="item-name">فرخه شيش على الفحم</div>
+        <div class="item-desc">فرخه شيش + ارز + خبز + سلطة خضراء + طحينه</div>
+        <div class="item-footer">
+          <div class="price">330 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('فرخه شيش على الفحم', 'فرخه شيش + ارز + خبز + سلطة خضراء + طحينه', 330)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">1/2 فرخ شيش على الفحم</div>
+        <div class="item-desc">1/2 فرخه شيش + ارز + خبز + سلطة خضراء + طحينه</div>
+        <div class="item-footer">
+          <div class="price">170 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('1/2 فرخ شيش على الفحم', '1/2 فرخه شيش + ارز + خبز + سلطة خضراء + طحينه', 170)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">فرخه تشبك على الفحم</div>
+        <div class="item-desc">فرخه تشبك + ارز + خبز + سلطة خضراء + طحينه</div>
+        <div class="item-footer">
+          <div class="price">330 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('فرخه تشبك على الفحم', 'فرخه تشبك + ارز + خبز + سلطة خضراء + طحينه', 330)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">1/2 فرخه تشبك على الفحم</div>
+        <div class="item-desc">1/2 فرخه تشبك + ارز + خبز + سلطة خضراء + طحينه</div>
+        <div class="item-footer">
+          <div class="price">170 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('1/2 فرخه تشبك على الفحم', '1/2 فرخه تشبك + ارز + خبز + سلطة خضراء + طحينه', 170)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- فراخ شواية -->
+  <section class="category">
+    <h2 class="cat-title"><span class="icon">🍗</span> فراخ شواية</h2>
+    <div class="grid-items">
+      <div class="item-card">
+        <div class="item-name">فرخه مشوية كاملة سوري</div>
+        <div class="item-desc">ارز + ثومية + عيش + مخلل + بطاطس</div>
+        <div class="item-footer">
+          <div class="price">390 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('فرخه مشوية كاملة سوري', 'ارز + ثومية + عيش + مخلل + بطاطس', 390)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">1/2 فرخه مشوية</div>
+        <div class="item-desc">ارز + ثومية + عيش + مخلل + بطاطس</div>
+        <div class="item-footer">
+          <div class="price">200 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('1/2 فرخه مشوية', 'ارز + ثومية + عيش + مخلل + بطاطس', 200)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">1/4 فرخه مشوية (صدر)</div>
+        <div class="item-desc">ارز + ثومية + عيش + مخلل + بطاطس</div>
+        <div class="item-footer">
+          <div class="price">120 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('1/4 فرخه مشوية صدر', 'ارز + ثومية + عيش + مخلل + بطاطس', 120)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">1/4 فرخه مشوية (وراك)</div>
+        <div class="item-desc">ارز + ثومية + عيش + مخلل + بطاطس</div>
+        <div class="item-footer">
+          <div class="price">110 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('1/4 فرخه مشوية وراك', 'ارز + ثومية + عيش + مخلل + بطاطس', 110)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- مشويات السلطان -->
+  <section class="category">
+    <h2 class="cat-title"><span class="icon">🥩</span> مشويات السلطان على الفحم</h2>
+    <div class="grid-items">
+      <div class="item-card">
+        <div class="item-name">1 كفته سورى على الفحم</div>
+        <div class="item-desc">1 كفته + خبز + سلطة خضراء + طحينه</div>
+        <div class="item-footer">
+          <div class="price">500 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('1 كفته سورى على الفحم', '1 كفته + خبز + سلطة خضراء + طحينه', 500)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">1/2 كفته سورى على الفحم</div>
+        <div class="item-desc">1/2 كفته + خبز + سلطة خضراء + طحينه</div>
+        <div class="item-footer">
+          <div class="price">250 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('1/2 كفته سورى على الفحم', '1/2 كفته + خبز + سلطة خضراء + طحينه', 250)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">1/4 كفته سورى على الفحم</div>
+        <div class="item-desc">1/4 كفته + خبز + سلطة خضراء + طحينه</div>
+        <div class="item-footer">
+          <div class="price">125 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('1/4 كفته سورى على الفحم', '1/4 كفته + خبز + سلطة خضراء + طحينه', 125)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">1 ك طرب ضانى على الفحم</div>
+        <div class="item-desc">1 ك طرب + خبز + سلطة خضراء + طحينه</div>
+        <div class="item-footer">
+          <div class="price">600 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('1 ك طرب ضانى على الفحم', '1 ك طرب + خبز + سلطة خضراء + طحينه', 600)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">1/2 طرب ضانى على الفحم</div>
+        <div class="item-desc">1/2 ك طرب + خبز + سلطة خضراء + طحينه</div>
+        <div class="item-footer">
+          <div class="price">300 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('1/2 طرب ضانى على الفحم', '1/2 ك طرب + خبز + سلطة خضراء + طحينه', 300)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">1/4 طرب ضانى على الفحم</div>
+        <div class="item-desc">1/4 ك طرب + خبز + سلطة خضراء + طحينه</div>
+        <div class="item-footer">
+          <div class="price">150 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('1/4 طرب ضانى على الفحم', '1/4 ك طرب + خبز + سلطة خضراء + طحينه', 150)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">مكس مشويات السلطان</div>
+        <div class="item-desc">سيخ كفته + 1 سيخ شيش طاووق + 1/4 فرخه فحم + خبز + سلطة خضراء + طحينه</div>
+        <div class="item-footer">
+          <div class="price">200 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('مكس مشويات السلطان', 'سيخ كفته + 1 سيخ شيش طاووق + 1/4 فرخه فحم + خبز + سلطة خضراء + طحينه', 200)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">إسبيشيال مشويات السلطان</div>
+        <div class="item-desc">2 سيخ كفته + 2 سيخ شيش طاووق + 1/2 فرخه فحم + خبز + سلطة خضراء + طحينه</div>
+        <div class="item-footer">
+          <div class="price">380 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('إسبيشيال مشويات السلطان', '2 سيخ كفته + 2 سيخ شيش طاووق + 1/2 فرخه فحم + خبز + سلطة خضراء + طحينه', 380)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">حواوشي لحمه</div>
+        <div class="item-footer">
+          <div class="price">60 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('حواوشي لحمه', '', 60)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">حواوشي لحمه بالموتزاريلا</div>
+        <div class="item-footer">
+          <div class="price">70 <span>جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('حواوشي لحمه بالموتزاريلا', '', 70)"><i class="fas fa-cart-plus"></i> اضافة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- مودال السلة -->
+<div class="cart-modal" id="cartModal">
+  <div class="cart-box">
+    <div class="cart-header">
+      <span><i class="fas fa-shopping-cart"></i> سلة الطلبات</span>
+      <button class="cart-close" onclick="closeCart()">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>الاجمالي:</span>
+        <span id="cartTotal">0 جنيه</span>
+      </div>
+      <button class="send-order-btn" onclick="sendOrder()">
+        <i class="fab fa-whatsapp"></i> اطلب عبر واتساب
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- الشات بوت -->
+<div class="chat-toggle" onclick="toggleChat()">
+  <i class="fas fa-comments"></i>
+</div>
+
+<div class="chat-box" id="chatBox">
+  <div class="chat-header">
+    <span>مساعد السلطان</span>
+    <button onclick="toggleChat()">&times;</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot">
+      اهلا بيك في مطاعم السلطان فرع المشويات 👑<br>اختار سؤال من تحت:
+    </div>
+    <div class="chat-questions">
+      <div class="chat-q" onclick="answer('مواعيد')">مواعيد العمل؟</div>
+      <div class="chat-q" onclick="answer('ديلفري')">الديلفري بيبدأ امتى؟</div>
+      <div class="chat-q" onclick="answer('مكان')">انتو مكانكو فين؟</div>
+      <div class="chat-q" onclick="answer('حجز')">ينفع احجز طاولة؟</div>
+      <div class="chat-q" onclick="answer('دفع')">في دفع بالفيزا؟</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2025 مطاعم السلطان فرع المشويات | جميع الحقوق محفوظة
+</footer>
+
+<script>
+const WHATSAPP_NUM = '201000575608';
+const RESTAURANT_NAME = 'مطاعم السلطان فرع المشويات';
+let cart = [];
+
+function addToCart(name, desc, price) {
+  const existing = cart.find(item => item.name === name);
+  if(existing) {
+    existing.qty += 1;
+    existing.total = existing.price * existing.qty;
+  } else {
+    cart.push({name, desc, price, qty: 1, total: price});
+  }
+  updateCartCount();
+  alert(`تم اضافة ${name} للسلة`);
+}
+
+function updateCartCount() {
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+}
+
+function openCart() {
+  document.getElementById('cartModal').classList.add('active');
+  renderCart();
+}
+
+function closeCart() {
+  document.getElementById('cartModal').classList.remove('active');
+}
+
+function renderCart() {
+  const container = document.getElementById('cartItems');
+  if(cart.length === 0) {
+    container.innerHTML = '<p style="text-align:center; color: var(--gray); padding: 30px;">السلة فاضية 🛒</p>';
+    document.getElementById('cartTotal').textContent = '0 جنيه';
+    return;
+  }
+
+  container.innerHTML = cart.map((item, idx) => `
+    <div class="cart-item">
+      <div>
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-desc">الكمية: ${item.qty} x ${item.price} جنيه = ${item.total} جنيه</div>
+      </div>
+      <i class="fas fa-trash remove-item" onclick="removeItem(${idx})"></i>
+    </div>
+  `).join('');
+
+  const total = cart.reduce((sum, item) => sum + item.total, 0);
+  document.getElementById('cartTotal').textContent = total + ' جنيه';
+}
+
+function removeItem(idx) {
+  cart.splice(idx, 1);
+  updateCartCount();
+  renderCart();
+}
+
+function sendOrder() {
+  if(cart.length === 0) {
+    alert('السلة فاضية');
+    return;
+  }
+
+  let msg = `طلب جديد من ${RESTAURANT_NAME}%0A%0A`;
+  cart.forEach((item, i) => {
+    msg += `${i+1}. ${item.name} x${item.qty} = ${item.total} جنيه%0A`;
+  });
+  
+  const total = cart.reduce((sum, item) => sum + item.total, 0);
+  msg += `%0Aالاجمالي: ${total} جنيه%0A%0A`;
+  msg += `الاسم: %0A`;
+  msg += `رقم التليفون: %0A`;
+  msg += `العنوان: %0A`;
+  msg += `ملحوظة: %0A`;
+
+  window.open(`https://wa.me/${WHATSAPP_NUM}?text=${msg}`, '_blank');
+  cart = [];
+  updateCartCount();
+  closeCart();
+}
+
+function toggleChat(){
+  document.getElementById('chatBox').classList.toggle('active');
+}
+
+function answer(type){
+  const body = document.getElementById('chatBody');
+  let reply = '';
+  
+  if(type === 'مواعيد'){
+    reply = 'مواعيد العمل من 9 صباحا حتي 5 فجرا';
+  }else if(type === 'ديلفري'){
+    reply = 'الديلفري بيبدأ من 1 ظهرا لحد 5 الفجر';
+  }else if(type === 'مكان'){
+    reply = 'احنا في فرع المشويات - كلمنا على 011 47040428 نبعتلك اللوكيشن';
+  }else if(type === 'حجز'){
+    reply = 'ايوه متاح حجز طاولات. كلمنا على 011 47040428';
+  }else if(type === 'دفع'){
+    reply = 'متاح كاش وفيزا و انستاباي';
+  }
+  
+  body.innerHTML += `<div class="chat-msg user">${type === 'مواعيد' ? 'مواعيد العمل؟' : type === 'ديلفري' ? 'الديلفري بيبدأ امتى؟' : type === 'مكان' ? 'مكانكو فين؟' : type === 'حجز' ? 'ينفع احجز طاولة؟' : 'في دفع بالفيزا؟'}</div>`;
+  body.innerHTML += `<div class="chat-msg bot">${reply}</div>`;
+  body.scrollTop = body.scrollHeight;
+}
+</script>
+</body>
+</html>
